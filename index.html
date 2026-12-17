@@ -220,6 +220,159 @@ const supabaseClient = window.supabase.createClient(
 })();
 </script>
 </script>
+<section id="fc-admin-login" style="
+background:white;
+padding:20px;
+margin:15px;
+border-radius:14px;">
 
+<h2>🔐 양문FC 관리자 로그인</h2>
+
+<form id="fc-login-form">
+  <input
+    id="fc-email"
+    type="email"
+    placeholder="관리자 이메일"
+    autocomplete="username"
+    required>
+
+  <input
+    id="fc-password"
+    type="password"
+    placeholder="비밀번호"
+    autocomplete="current-password"
+    required>
+
+  <button type="submit">로그인</button>
+</form>
+
+<div id="fc-admin-panel" hidden>
+  <h3>✅ 관리자 로그인 완료</h3>
+  <button type="button" id="fc-logout">
+    로그아웃
+  </button>
+</div>
+
+<p id="fc-login-message" role="status"></p>
+</section>
+
+<style>
+#fc-admin-login input,
+#fc-admin-login button {
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+}
+#fc-admin-login button {
+  background:#087345;
+  color:white;
+  border:0;
+}
+#fc-admin-login [hidden] {
+  display:none;
+}
+</style>
+
+<script>
+(() => {
+  const client = window.supabaseClient;
+
+  const form = document.getElementById(
+    "fc-login-form"
+  );
+  const panel = document.getElementById(
+    "fc-admin-panel"
+  );
+  const message = document.getElementById(
+    "fc-login-message"
+  );
+
+  if (!client) {
+    message.textContent =
+      "Supabase 연결 코드가 필요합니다.";
+    return;
+  }
+
+  async function checkAdmin() {
+    const { data: authData } =
+      await client.auth.getUser();
+
+    const user = authData?.user;
+
+    if (!user) {
+      form.hidden = false;
+      panel.hidden = true;
+      return;
+    }
+
+    const { data, error } = await client
+      .from("members")
+      .select("role,approved")
+      .eq("user_id", user.id)
+      .single();
+
+    const admin =
+      !error &&
+      data?.role === "관리자" &&
+      data?.approved === true;
+
+    form.hidden = admin;
+    panel.hidden = !admin;
+
+    message.textContent = admin
+      ? "관리자 인증 완료"
+      : "관리자 권한이 없습니다.";
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const email = document.getElementById(
+      "fc-email"
+    ).value.trim();
+
+    const password = document.getElementById(
+      "fc-password"
+    ).value;
+
+    message.textContent = "로그인 확인 중...";
+
+    const { error } =
+      await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    document.getElementById(
+      "fc-password"
+    ).value = "";
+
+    if (error) {
+      message.textContent =
+        "이메일 또는 비밀번호를 확인하세요.";
+      return;
+    }
+
+    await checkAdmin();
+  });
+
+  document.getElementById(
+    "fc-logout"
+  ).addEventListener("click", async () => {
+    await client.auth.signOut();
+    panel.hidden = true;
+    form.hidden = false;
+    message.textContent = "로그아웃되었습니다.";
+  });
+
+  checkAdmin().catch(() => {
+    message.textContent =
+      "관리자 인증 확인에 실패했습니다.";
+  });
+})();
+</script>
 </body>
 </html>
