@@ -24,6 +24,22 @@ background:#f2f7f3;">
 <h3>⚽ 경기</h3>
 <h3>📊 통계</h3>
 <h3>👤 마이페이지</h3>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://fkzqygqofvrlabooqhhr.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_CQgC_d_xUBv-rCOXJjoWVg_0IP-hhRS";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("양문FC Supabase 클라이언트 초기화 완료");
+</script>
 
 </body>
 </html>
