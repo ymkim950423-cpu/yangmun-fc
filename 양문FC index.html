@@ -3,134 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-content="width=device-width, initial-scale=1">
-<title>양문FC</title>
-</head>
+      content="width=device-width, initial-scale=1">
 
-<body style="text-align:center;
-font-family:sans-serif;
-background:#f2f7f3;">
-
-<h1 style="color:#087345;">
-⚽ 양문FC
-</h1>
-
-<h2>양문FC 통합 운영 ver0.2</h2>
-
-<p>우리 팀, 하나의 기록</p>
-
-<h3>🏠 홈</h3>
-<h3>✅ 출석</h3>
-<h3>⚽ 경기</h3>
-<h3>📊 통계</h3>
-<h3>👤 마이페이지</h3>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL =
-  "https://fkzqygqofvrlabooqhhr.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_CQgC_d_xUBv-rCOXJjoWVg_0IP-hhRS";
-
-const client = window.supabaseClient;
-  
-window.supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+<title>양문FC ver0.2</title>
 
 <style>
-#fc-admin-login {
-  background: white;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 14px;
-  color: #173c2a;
-}
-#fc-admin-login input {
+* {
   box-sizing: border-box;
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #aaa;
-  border-radius: 8px;
 }
-#fc-admin-login button {
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f2f7f3;
+  color: #173c2a;
+  text-align: center;
+}
+
+header {
+  background: #087345;
+  color: white;
+  padding: 22px;
+}
+
+header h1 {
+  margin: 5px 0;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 10px;
+  background: white;
+  position: sticky;
+  bottom: 0;
+}
+
+button {
   background: #087345;
   color: white;
   padding: 12px;
-  border: 0;
-  border-radius: 8px;
-  width: 100%;
-  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
 }
-#fc-admin-login [hidden] {
+
+nav button {
+  font-size: 12px;
+  padding: 10px 2px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+}
+
+.page {
   display: none;
 }
+
+.page.active {
+  display: block;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.admin-grid button {
+  min-height: 55px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#fc-login-message {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #43c778;
+}
 </style>
+</head>
 
-<section id="fc-admin-login">
-  <h2>🔐 양문FC 관리자 로그인</h2>
+<body>
 
-  <form id="fc-login-form">
-    <input id="fc-email"
-      type="email"
-      placeholder="관리자 이메일"
-      autocomplete="username"
-      required>
+<header>
+  <h1>⚽ 양문FC</h1>
+  <p>우리 팀, 하나의 기록</p>
+  <small>통합 운영 ver0.2</small>
+</header>
 
-    <input id="fc-password"
-      type="password"
-      placeholder="비밀번호"
-      autocomplete="current-password"
-      required>
+<main>
 
-    <button type="submit">로그인</button>
-  </form>
+<section id="home" class="page active">
+  <div class="card">
+    <h2>🏠 홈</h2>
+    <p>양문FC 통합 운영 앱</p>
+    <p>Supabase 연결 준비 완료</p>
+  </div>
+</section>
 
-  <div id="fc-admin-panel" hidden>
-    <h3>✅ 관리자 로그인 완료</h3>
-    <p>양문FC 관리자 인증이 확인되었습니다.</p>
-    <button type="button" id="fc-logout">
-      로그아웃
-    </button>
+<section id="attendance" class="page">
+  <div class="card">
+    <h2>✅ 출석 관리</h2>
+    <p>출석 데이터 연결 준비 중</p>
+  </div>
+</section>
+
+<section id="game" class="page">
+  <div class="card">
+    <h2>⚽ 경기 관리</h2>
+    <p>25분 × 4쿼터</p>
+  </div>
+</section>
+
+<section id="stats" class="page">
+  <div class="card">
+    <h2>📊 경기 통계</h2>
+    <p>경기 기록 및 선수 통계</p>
+  </div>
+</section>
+
+<section id="my" class="page">
+
+  <div class="card">
+
+    <h2>👤 마이페이지</h2>
+
+    <div id="fc-admin-login">
+
+      <h3>🔐 관리자 로그인</h3>
+
+      <form id="fc-login-form">
+
+        <input
+          id="fc-email"
+          type="email"
+          placeholder="관리자 이메일"
+          autocomplete="username"
+          required>
+
+        <input
+          id="fc-password"
+          type="password"
+          placeholder="비밀번호"
+          autocomplete="current-password"
+          required>
+
+        <button type="submit">
+          관리자 로그인
+        </button>
+
+      </form>
+
+      <div id="fc-admin-panel" hidden>
+
+        <h3>✅ 관리자 로그인 완료</h3>
+
+        <p>⚽ 양문FC 관리자 메뉴</p>
+
+        <div class="admin-grid">
+
+          <button type="button" data-admin="members">
+            👥 회원 관리
+          </button>
+
+          <button type="button" data-admin="attendance">
+            ✅ 출석 관리
+          </button>
+
+          <button type="button" data-admin="matches">
+            ⚽ 경기 관리
+          </button>
+
+          <button type="button" data-admin="stats">
+            📊 통계
+          </button>
+
+          <button type="button" data-admin="payments">
+            💰 회비 관리
+          </button>
+
+          <button type="button" data-admin="notices">
+            📢 공지사항
+          </button>
+
+          <button type="button" data-admin="mvp">
+            🏆 베스트플레이어
+          </button>
+
+        </div>
+
+        <p id="fc-admin-result"
+           role="status"
+           aria-live="polite"></p>
+
+        <button type="button" id="fc-logout">
+          🚪 로그아웃
+        </button>
+
+      </div>
+
+      <p id="fc-login-message"
+         role="status"
+         aria-live="polite"></p>
+
+    </div>
+
   </div>
 
-  <p id="fc-login-message"
-     role="status"
-     aria-live="polite"></p>
 </section>
+
+</main>
+
+<nav>
+  <button type="button" data-page="home">🏠 홈</button>
+  <button type="button" data-page="attendance">✅ 출석</button>
+  <button type="button" data-page="game">⚽ 경기</button>
+  <button type="button" data-page="stats">📊 통계</button>
+  <button type="button" data-page="my">👤 마이</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 (() => {
-  const URL_FC =
+  "use strict";
+
+  const SUPABASE_URL =
     "https://fkzqygqofvrlabooqhhr.supabase.co";
 
-  const KEY_FC =
+  const SUPABASE_KEY =
     "sb_publishable_CQgC_d_xUBv-rCOXJjoWVg_0IP-hhRS";
 
-  const client = window.supabase.createClient(
-    URL_FC,
-    KEY_FC
-  );
+  const form = document.getElementById("fc-login-form");
+  const panel = document.getElementById("fc-admin-panel");
+  const message = document.getElementById("fc-login-message");
+  const emailInput = document.getElementById("fc-email");
+  const passwordInput = document.getElementById("fc-password");
+  const logoutButton = document.getElementById("fc-logout");
+  const result = document.getElementById("fc-admin-result");
 
-  const form = document.getElementById(
-    "fc-login-form"
-  );
-
-  const panel = document.getElementById(
-    "fc-admin-panel"
-  );
-
-  const message = document.getElementById(
-    "fc-login-message"
-  );
-
-  const logoutButton = document.getElementById(
-    "fc-logout"
-  );
+  let client = null;
 
   function showLogin(text = "") {
     form.hidden = false;
@@ -141,451 +280,9 @@ window.supabaseClient = window.supabase.createClient(
   function showAdmin() {
     form.hidden = true;
     panel.hidden = false;
-    message.textContent =
-      "관리자 권한이 확인되었습니다.";
+    message.textContent = "✅ 관리자 인증 완료";
   }
 
-  async function checkAdmin() {
-    const { data: userData, error: userError } =
-      await client.auth.getUser();
-
-    if (userError || !userData.user) {
-      showLogin();
-      return;
-    }
-
-    const { data, error } = await client
-      .from("members")
-      .select("role, approved")
-      .eq("user_id", userData.user.id)
-      .single();
-
-    if (
-      error ||
-      !data ||
-      data.role !== "관리자" ||
-      data.approved !== true
-    ) {
-      showLogin("관리자 권한이 없습니다.");
-      return;
-    }
-
-    showAdmin();
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = document.getElementById(
-      "fc-email"
-    ).value.trim();
-
-    const password = document.getElementById(
-      "fc-password"
-    ).value;
-
-    message.textContent = "로그인 확인 중...";
-
-    const { error } =
-      await client.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    document.getElementById(
-      "fc-password"
-    ).value = "";
-
-    if (error) {
-      showLogin("로그인 실패: 이메일과 비밀번호를 확인하세요.");
-      return;
-    }
-
-    await checkAdmin();
-  });
-
-  logoutButton.addEventListener("click", async () => {
-    const { error } = await client.auth.signOut();
-
-    if (error) {
-      message.textContent =
-        "로그아웃하지 못했습니다.";
-      return;
-    }
-
-    showLogin("로그아웃되었습니다.");
-  });
-
-  checkAdmin().catch(() => {
-    showLogin("연결 상태를 확인해 주세요.");
-  });
-})();
-</script>
-</script>
-<section id="fc-admin-login" style="
-background:white;
-padding:20px;
-margin:15px;
-border-radius:14px;">
-
-<h2>🔐 양문FC 관리자 로그인</h2>
-
-<form id="fc-login-form">
-  <input
-    id="fc-email"
-    type="email"
-    placeholder="관리자 이메일"
-    autocomplete="username"
-    required>
-
-  <input
-    id="fc-password"
-    type="password"
-    placeholder="비밀번호"
-    autocomplete="current-password"
-    required>
-
-  <button type="submit">로그인</button>
-</form>
-
-<div id="fc-admin-panel" hidden>
-  <h3>✅ 관리자 로그인 완료</h3>
-  <button type="button" id="fc-logout">
-    로그아웃
-  </button>
-</div>
-
-<p id="fc-login-message" role="status"></p>
-</section>
-
-<style>
-#fc-admin-login input,
-#fc-admin-login button {
-  box-sizing:border-box;
-  display:block;
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  border-radius:8px;
-}
-#fc-admin-login button {
-  background:#087345;
-  color:white;
-  border:0;
-}
-#fc-admin-login [hidden] {
-  display:none;
-}
-</style>
-
-<script>
-(() => {
-  const client = window.supabaseClient;
-
-  const form = document.getElementById(
-    "fc-login-form"
-  );
-  const panel = document.getElementById(
-    "fc-admin-panel"
-  );
-  const message = document.getElementById(
-    "fc-login-message"
-  );
-
-  if (!client) {
-    message.textContent =
-      "Supabase 연결 코드가 필요합니다.";
-    return;
-  }
-
-  async function checkAdmin() {
-    const { data: authData } =
-      await client.auth.getUser();
-
-    const user = authData?.user;
-
-    if (!user) {
-      form.hidden = false;
-      panel.hidden = true;
-      return;
-    }
-
-    const { data, error } = await client
-      .from("members")
-      .select("role,approved")
-      .eq("user_id", user.id)
-      .single();
-
-    const admin =
-      !error &&
-      data?.role === "관리자" &&
-      data?.approved === true;
-
-    form.hidden = admin;
-    panel.hidden = !admin;
-
-    message.textContent = admin
-      ? "관리자 인증 완료"
-      : "관리자 권한이 없습니다.";
-  }
-
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-
-    const email = document.getElementById(
-      "fc-email"
-    ).value.trim();
-
-    const password = document.getElementById(
-      "fc-password"
-    ).value;
-
-    message.textContent = "로그인 확인 중...";
-
-    const { error } =
-      await client.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    document.getElementById(
-      "fc-password"
-    ).value = "";
-
-    if (error) {
-      message.textContent =
-        "이메일 또는 비밀번호를 확인하세요.";
-      return;
-    }
-
-    await checkAdmin();
-  });
-
-  document.getElementById(
-    "fc-logout"
-  ).addEventListener("click", async () => {
-    await client.auth.signOut();
-    panel.hidden = true;
-    form.hidden = false;
-    message.textContent = "로그아웃되었습니다.";
-  });
-
-  checkAdmin().catch(() => {
-    message.textContent =
-      "관리자 인증 확인에 실패했습니다.";
-  });
-})();
-</script>
-<section id="fc-admin-login" style="
-background:white;
-color:#173c2a;
-padding:20px;
-margin:15px;
-border-radius:14px">
-
-<h2>🔐 양문FC 관리자 로그인</h2>
-
-<form id="fc-login-form">
-  <input id="fc-email"
-    type="email"
-    placeholder="관리자 이메일"
-    autocomplete="username"
-    required>
-
-  <input id="fc-password"
-    type="password"
-    placeholder="비밀번호"
-    autocomplete="current-password"
-    required>
-
-  <button type="submit">로그인</button>
-</form>
-
-<div id="fc-admin-panel" hidden>
-  <h3>✅ 관리자 로그인 완료</h3>
-  <button id="fc-logout" type="button">
-    로그아웃
-  </button>
-</div>
-
-<p id="fc-login-message"
-   role="status"></p>
-</section>
-
-<style>
-#fc-admin-login input,
-#fc-admin-login button {
-  box-sizing:border-box;
-  display:block;
-  width:100%;
-  max-width:400px;
-  padding:12px;
-  margin:10px 0;
-  border-radius:8px;
-}
-#fc-admin-login button {
-  background:#087345;
-  color:white;
-  border:0;
-}
-#fc-admin-login [hidden] {
-  display:none;
-}
-</style>
-<section id="fc-admin-login" style="
-background:#ffffff;
-color:#173c2a;
-padding:20px;
-margin:15px;
-border-radius:15px;">
-
-<h2>🔐 양문FC 관리자 로그인</h2>
-
-<form id="fc-login-form">
-  <input type="email"
-    id="fc-email"
-    placeholder="관리자 이메일"
-    required>
-
-  <input type="password"
-    id="fc-password"
-    placeholder="비밀번호"
-    required>
-
-  <button type="submit">
-    관리자 로그인
-  </button>
-</form>
-
-<p>Supabase 관리자 인증 연결 준비 중</p>
-
-</section>
-
-<style>
-#fc-admin-login input,
-#fc-admin-login button {
-  display:block;
-  box-sizing:border-box;
-  width:100%;
-  padding:14px;
-  margin:12px 0;
-  border-radius:10px;
-  border:1px solid #ccc;
-}
-#fc-admin-login button {
-  background:#087345;
-  color:white;
-  font-weight:bold;
-}
-</style>
-<section id="fc-admin-login" style="
-background:#ffffff;
-color:#173c2a;
-padding:20px;
-margin:15px;
-border-radius:15px;">
-
-<h2>🔐 양문FC 관리자 로그인</h2>
-
-<form id="fc-login-form">
-  <input type="email"
-    id="fc-email"
-    placeholder="관리자 이메일"
-    required>
-
-  <input type="password"
-    id="fc-password"
-    placeholder="비밀번호"
-    required>
-
-  <button type="submit">
-    관리자 로그인
-  </button>
-</form>
-
-<p>Supabase 관리자 인증 연결 준비 중</p>
-
-</section>
-
-<style>
-#fc-admin-login input,
-#fc-admin-login button {
-  display:block;
-  box-sizing:border-box;
-  width:100%;
-  padding:14px;
-  margin:12px 0;
-  border-radius:10px;
-  border:1px solid #ccc;
-}
-#fc-admin-login button {
-  background:#087345;
-  color:white;
-  font-weight:bold;
-}
-</style>
-<script>
-(() => {
-  "use strict";
-
-  const form = document.getElementById("fc-login-form");
-  const message = document.getElementById("fc-login-message");
-  const emailInput = document.getElementById("fc-email");
-  const passwordInput = document.getElementById("fc-password");
-
-  if (!form || !message || !emailInput || !passwordInput) {
-    console.error("관리자 로그인 화면을 찾을 수 없습니다.");
-    return;
-  }
-
-  const client =
-    typeof supabaseClient !== "undefined"
-      ? supabaseClient
-      : window.supabaseClient;
-
-  if (!client) {
-    message.textContent =
-      "Supabase 연결 설정을 찾을 수 없습니다.";
-    return;
-  }
-
-  let panel = document.getElementById("fc-admin-panel");
-
-  if (!panel) {
-    panel = document.createElement("div");
-    panel.id = "fc-admin-panel";
-    form.after(panel);
-  }
-
-  panel.hidden = true;
-
-  // 로그인 상태 화면 구성
-  panel.replaceChildren();
-
-  const heading = document.createElement("h3");
-  heading.textContent = "✅ 관리자 로그인 완료";
-
-  const logoutButton = document.createElement("button");
-  logoutButton.type = "button";
-  logoutButton.id = "fc-logout";
-  logoutButton.textContent = "로그아웃";
-
-  panel.append(heading, logoutButton);
-
-  const showLogin = text => {
-    form.hidden = false;
-    panel.hidden = true;
-    message.textContent = text || "";
-  };
-
-  const showAdmin = () => {
-    form.hidden = true;
-    panel.hidden = false;
-    message.textContent =
-      "양문FC 관리자 권한이 확인되었습니다.";
-  };
-
-  // 관리자 권한 확인
   async function checkAdmin() {
     const { data: authData, error: authError } =
       await client.auth.getUser();
@@ -597,36 +294,41 @@ border-radius:15px;">
 
     const { data, error } = await client
       .from("members")
-      .select("role, approved")
+      .select("role,approved")
       .eq("user_id", authData.user.id)
-      .single();
+      .maybeSingle();
 
-    if (
-      error ||
-      !data ||
-      data.role !== "관리자" ||
-      data.approved !== true
-    ) {
-      await client.auth.signOut();
-      showLogin("관리자 권한이 없는 계정입니다.");
+    if (error) {
+      showLogin("회원 조회 오류: " + error.message);
       return;
     }
 
-    showAdmin();
+    if (
+      data?.role === "관리자" &&
+      data?.approved === true
+    ) {
+      showAdmin();
+    } else {
+      showLogin("관리자 권한이 없습니다.");
+    }
   }
 
-  // 실제 이메일 로그인
+  if (!window.supabase?.createClient) {
+    showLogin("Supabase SDK를 불러오지 못했습니다.");
+    form.querySelector("button").disabled = true;
+    return;
+  }
+
+  client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-
-    if (!email || !password) {
-      message.textContent =
-        "이메일과 비밀번호를 입력하세요.";
-      return;
-    }
 
     message.textContent = "로그인 확인 중...";
 
@@ -640,9 +342,7 @@ border-radius:15px;">
       passwordInput.value = "";
 
       if (error) {
-        showLogin(
-          "로그인 실패. 이메일과 비밀번호를 확인하세요."
-        );
+        showLogin("로그인 실패: " + error.message);
         return;
       }
 
@@ -650,31 +350,61 @@ border-radius:15px;">
 
     } catch (error) {
       passwordInput.value = "";
-      showLogin("서버 연결 오류가 발생했습니다.");
-      console.error(error);
+      showLogin("서버 연결 오류: " + error.message);
     }
   });
 
-  // 로그아웃
   logoutButton.addEventListener("click", async () => {
     const { error } = await client.auth.signOut();
 
     if (error) {
-      message.textContent =
-        "로그아웃 중 오류가 발생했습니다.";
+      message.textContent = error.message;
       return;
     }
 
     showLogin("로그아웃되었습니다.");
   });
 
-  // 기존 로그인 상태 확인
+  document.querySelectorAll("[data-page]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".page")
+          .forEach(page => page.classList.remove("active"));
+
+        document.getElementById(button.dataset.page)
+          .classList.add("active");
+      });
+    });
+
+  const menuNames = {
+    members: "회원 관리",
+    attendance: "출석 관리",
+    matches: "경기 관리",
+    stats: "통계",
+    payments: "회비 관리",
+    notices: "공지사항",
+    mvp: "베스트플레이어"
+  };
+
+  panel.addEventListener("click", event => {
+    const button = event.target.closest("[data-admin]");
+
+    if (!button) return;
+
+    const selected = menuNames[button.dataset.admin];
+
+    if (selected) {
+      result.textContent =
+        "✅ " + selected + " 메뉴 선택 완료";
+    }
+  });
+
   checkAdmin().catch(error => {
-    console.error(error);
-    showLogin("관리자 인증을 확인할 수 없습니다.");
+    showLogin("인증 확인 오류: " + error.message);
   });
 
 })();
 </script>
+
 </body>
 </html>
