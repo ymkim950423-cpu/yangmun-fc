@@ -522,5 +522,157 @@ border-radius:15px;">
   font-weight:bold;
 }
 </style>
+<script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("fc-login-form");
+  const message = document.getElementById("fc-login-message");
+  const emailInput = document.getElementById("fc-email");
+  const passwordInput = document.getElementById("fc-password");
+
+  if (!form || !message || !emailInput || !passwordInput) {
+    console.error("관리자 로그인 화면을 찾을 수 없습니다.");
+    return;
+  }
+
+  const client =
+    typeof supabaseClient !== "undefined"
+      ? supabaseClient
+      : window.supabaseClient;
+
+  if (!client) {
+    message.textContent =
+      "Supabase 연결 설정을 찾을 수 없습니다.";
+    return;
+  }
+
+  let panel = document.getElementById("fc-admin-panel");
+
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "fc-admin-panel";
+    form.after(panel);
+  }
+
+  panel.hidden = true;
+
+  // 로그인 상태 화면 구성
+  panel.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = "✅ 관리자 로그인 완료";
+
+  const logoutButton = document.createElement("button");
+  logoutButton.type = "button";
+  logoutButton.id = "fc-logout";
+  logoutButton.textContent = "로그아웃";
+
+  panel.append(heading, logoutButton);
+
+  const showLogin = text => {
+    form.hidden = false;
+    panel.hidden = true;
+    message.textContent = text || "";
+  };
+
+  const showAdmin = () => {
+    form.hidden = true;
+    panel.hidden = false;
+    message.textContent =
+      "양문FC 관리자 권한이 확인되었습니다.";
+  };
+
+  // 관리자 권한 확인
+  async function checkAdmin() {
+    const { data: authData, error: authError } =
+      await client.auth.getUser();
+
+    if (authError || !authData?.user) {
+      showLogin("관리자 로그인이 필요합니다.");
+      return;
+    }
+
+    const { data, error } = await client
+      .from("members")
+      .select("role, approved")
+      .eq("user_id", authData.user.id)
+      .single();
+
+    if (
+      error ||
+      !data ||
+      data.role !== "관리자" ||
+      data.approved !== true
+    ) {
+      await client.auth.signOut();
+      showLogin("관리자 권한이 없는 계정입니다.");
+      return;
+    }
+
+    showAdmin();
+  }
+
+  // 실제 이메일 로그인
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      message.textContent =
+        "이메일과 비밀번호를 입력하세요.";
+      return;
+    }
+
+    message.textContent = "로그인 확인 중...";
+
+    try {
+      const { error } =
+        await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      passwordInput.value = "";
+
+      if (error) {
+        showLogin(
+          "로그인 실패. 이메일과 비밀번호를 확인하세요."
+        );
+        return;
+      }
+
+      await checkAdmin();
+
+    } catch (error) {
+      passwordInput.value = "";
+      showLogin("서버 연결 오류가 발생했습니다.");
+      console.error(error);
+    }
+  });
+
+  // 로그아웃
+  logoutButton.addEventListener("click", async () => {
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      message.textContent =
+        "로그아웃 중 오류가 발생했습니다.";
+      return;
+    }
+
+    showLogin("로그아웃되었습니다.");
+  });
+
+  // 기존 로그인 상태 확인
+  checkAdmin().catch(error => {
+    console.error(error);
+    showLogin("관리자 인증을 확인할 수 없습니다.");
+  });
+
+})();
+</script>
 </body>
 </html>
