@@ -8,6 +8,8 @@
   // HTML 요소
   const form = document.getElementById("fc-login-form");
   const panel = document.getElementById("fc-admin-panel");
+  console.log("관리자 패널 확인:", panel);
+console.log("패널 숨김 상태:", panel?.hidden);
   const message = document.getElementById("fc-login-message");
   const emailInput = document.getElementById("fc-email");
   const passwordInput = document.getElementById("fc-password");
@@ -44,6 +46,11 @@
 function showAdmin() {
   form.hidden = true;
   panel.hidden = false;
+  message.textContent =
+  "관리자 패널 상태: " +
+  (panel ? "존재함" : "없음") +
+  " / 숨김: " +
+  (panel?.hidden ? "예" : "아니요");
 
   message.textContent =
     "✅ 양문FC 관리자 인증 완료";
