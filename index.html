@@ -55,42 +55,27 @@ function showAdmin() {
   if (!menu) {
     menu = document.createElement("div");
     menu.id = "fc-admin-menu";
+
     panel.prepend(menu);
   }
 
   menu.innerHTML = `
     <h3>⚽ 양문FC 관리자 메뉴</h3>
 
-    <div class="fc-admin-grid">
-      <button type="button" data-admin="members">
-        👥 회원 관리
-      </button>
-
-      <button type="button" data-admin="attendance">
-        ✅ 출석 관리
-      </button>
-
-      <button type="button" data-admin="matches">
-        ⚽ 경기 관리
-      </button>
-
-      <button type="button" data-admin="stats">
-        📊 통계
-      </button>
-
-      <button type="button" data-admin="payments">
-        💰 회비 관리
-      </button>
-
-      <button type="button" data-admin="notices">
-        📢 공지사항
-      </button>
+    <div style="
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin:15px 0;
+    ">
+      <button type="button">👥 회원 관리</button>
+      <button type="button">✅ 출석 관리</button>
+      <button type="button">⚽ 경기 관리</button>
+      <button type="button">📊 통계</button>
+      <button type="button">💰 회비 관리</button>
+      <button type="button">📢 공지사항</button>
+      <button type="button">🏆 베스트플레이어</button>
     </div>
-
-    <p id="fc-admin-result" role="status"
-       aria-live="polite">
-      관리할 메뉴를 선택하세요.
-    </p>
   `;
 }
   // 관리자 권한 확인
