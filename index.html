@@ -38,7 +38,187 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-console.log("양문FC Supabase 클라이언트 초기화 완료");
+<style>
+#fc-admin-login {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 14px;
+  color: #173c2a;
+}
+#fc-admin-login input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+#fc-admin-login button {
+  background: #087345;
+  color: white;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+#fc-admin-login [hidden] {
+  display: none;
+}
+</style>
+
+<section id="fc-admin-login">
+  <h2>🔐 양문FC 관리자 로그인</h2>
+
+  <form id="fc-login-form">
+    <input id="fc-email"
+      type="email"
+      placeholder="관리자 이메일"
+      autocomplete="username"
+      required>
+
+    <input id="fc-password"
+      type="password"
+      placeholder="비밀번호"
+      autocomplete="current-password"
+      required>
+
+    <button type="submit">로그인</button>
+  </form>
+
+  <div id="fc-admin-panel" hidden>
+    <h3>✅ 관리자 로그인 완료</h3>
+    <p>양문FC 관리자 인증이 확인되었습니다.</p>
+    <button type="button" id="fc-logout">
+      로그아웃
+    </button>
+  </div>
+
+  <p id="fc-login-message"
+     role="status"
+     aria-live="polite"></p>
+</section>
+
+<script>
+(() => {
+  const URL_FC =
+    "https://fkzqygqofvrlabooqhhr.supabase.co";
+
+  const KEY_FC =
+    "sb_publishable_CQgC_d_xUBv-rCOXJjoWVg_0IP-hhRS";
+
+  const client = window.supabase.createClient(
+    URL_FC,
+    KEY_FC
+  );
+
+  const form = document.getElementById(
+    "fc-login-form"
+  );
+
+  const panel = document.getElementById(
+    "fc-admin-panel"
+  );
+
+  const message = document.getElementById(
+    "fc-login-message"
+  );
+
+  const logoutButton = document.getElementById(
+    "fc-logout"
+  );
+
+  function showLogin(text = "") {
+    form.hidden = false;
+    panel.hidden = true;
+    message.textContent = text;
+  }
+
+  function showAdmin() {
+    form.hidden = true;
+    panel.hidden = false;
+    message.textContent =
+      "관리자 권한이 확인되었습니다.";
+  }
+
+  async function checkAdmin() {
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !userData.user) {
+      showLogin();
+      return;
+    }
+
+    const { data, error } = await client
+      .from("members")
+      .select("role, approved")
+      .eq("user_id", userData.user.id)
+      .single();
+
+    if (
+      error ||
+      !data ||
+      data.role !== "관리자" ||
+      data.approved !== true
+    ) {
+      showLogin("관리자 권한이 없습니다.");
+      return;
+    }
+
+    showAdmin();
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById(
+      "fc-email"
+    ).value.trim();
+
+    const password = document.getElementById(
+      "fc-password"
+    ).value;
+
+    message.textContent = "로그인 확인 중...";
+
+    const { error } =
+      await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    document.getElementById(
+      "fc-password"
+    ).value = "";
+
+    if (error) {
+      showLogin("로그인 실패: 이메일과 비밀번호를 확인하세요.");
+      return;
+    }
+
+    await checkAdmin();
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      message.textContent =
+        "로그아웃하지 못했습니다.";
+      return;
+    }
+
+    showLogin("로그아웃되었습니다.");
+  });
+
+  checkAdmin().catch(() => {
+    showLogin("연결 상태를 확인해 주세요.");
+  });
+})();
+</script>
 </script>
 
 </body>
