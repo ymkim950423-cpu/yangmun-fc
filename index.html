@@ -230,3 +230,29 @@ function showAdmin() {
 
 })();
 </script>
+<script>
+(() => {
+  const panel = document.getElementById("fc-admin-panel");
+  if (!panel) return;
+
+  if (document.getElementById("fc-admin-menu")) return;
+
+  const menu = document.createElement("div");
+  menu.id = "fc-admin-menu";
+
+  menu.innerHTML = `
+    <h3>⚽ 양문FC 관리자 메뉴</h3>
+    <p>관리자 인증 완료</p>
+
+    <button type="button">👥 회원 관리</button>
+    <button type="button">✅ 출석 관리</button>
+    <button type="button">⚽ 경기 관리</button>
+    <button type="button">📊 통계</button>
+    <button type="button">💰 회비 관리</button>
+    <button type="button">📢 공지사항</button>
+    <button type="button">🏆 베스트플레이어</button>
+  `;
+
+  panel.prepend(menu);
+})();
+</script>
