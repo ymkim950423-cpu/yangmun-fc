@@ -59,25 +59,48 @@ function showAdmin() {
     panel.prepend(menu);
   }
 
-  menu.innerHTML = `
-    <h3>⚽ 양문FC 관리자 메뉴</h3>
+menu.innerHTML = `
+  <h3>⚽ 양문FC 관리자 메뉴</h3>
 
-    <div style="
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-      margin:15px 0;
-    ">
-      <button type="button">👥 회원 관리</button>
-      <button type="button">✅ 출석 관리</button>
-      <button type="button">⚽ 경기 관리</button>
-      <button type="button">📊 통계</button>
-      <button type="button">💰 회비 관리</button>
-      <button type="button">📢 공지사항</button>
-      <button type="button">🏆 베스트플레이어</button>
-    </div>
-  `;
-}
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:15px 0;
+  ">
+    <button type="button" data-admin="members">
+      👥 회원 관리
+    </button>
+
+    <button type="button" data-admin="attendance">
+      ✅ 출석 관리
+    </button>
+
+    <button type="button" data-admin="matches">
+      ⚽ 경기 관리
+    </button>
+
+    <button type="button" data-admin="stats">
+      📊 통계
+    </button>
+
+    <button type="button" data-admin="payments">
+      💰 회비 관리
+    </button>
+
+    <button type="button" data-admin="notices">
+      📢 공지사항
+    </button>
+
+    <button type="button" data-admin="mvp">
+      🏆 베스트플레이어
+    </button>
+  </div>
+
+  <p id="fc-admin-result" role="status">
+    관리할 메뉴를 선택하세요.
+  </p>
+`;
   // 관리자 권한 확인
   async function checkAdmin() {
 
@@ -129,7 +152,7 @@ function showAdmin() {
     }
 
     showAdmin();
-    panel.addEventListener("click", event => {
+  panel.addEventListener("click", event => {
   const button = event.target.closest(
     "button[data-admin]"
   );
@@ -142,7 +165,8 @@ function showAdmin() {
     matches: "경기 관리",
     stats: "통계",
     payments: "회비 관리",
-    notices: "공지사항"
+    notices: "공지사항",
+    mvp: "베스트플레이어"
   };
 
   const selected = menus[button.dataset.admin];
@@ -153,10 +177,9 @@ function showAdmin() {
 
   if (result && selected) {
     result.textContent =
-      selected + " 메뉴를 선택했습니다.";
+      "✅ " + selected + " 메뉴를 선택했습니다.";
   }
 });
-  }
 
   // 이메일 로그인
   form.addEventListener("submit", async event => {
