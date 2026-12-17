@@ -33,7 +33,9 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_CQgC_d_xUBv-rCOXJjoWVg_0IP-hhRS";
 
-const supabaseClient = window.supabase.createClient(
+const client = window.supabaseClient;
+  
+window.supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
