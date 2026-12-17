@@ -41,14 +41,58 @@
   }
 
   // 관리자 화면 표시
-  function showAdmin() {
-    form.hidden = true;
-    panel.hidden = false;
+function showAdmin() {
+  form.hidden = true;
+  panel.hidden = false;
 
-    message.textContent =
-      "✅ 양문FC 관리자 인증 완료";
+  message.textContent =
+    "✅ 양문FC 관리자 인증 완료";
+
+  let menu = document.getElementById(
+    "fc-admin-menu"
+  );
+
+  if (!menu) {
+    menu = document.createElement("div");
+    menu.id = "fc-admin-menu";
+    panel.prepend(menu);
   }
 
+  menu.innerHTML = `
+    <h3>⚽ 양문FC 관리자 메뉴</h3>
+
+    <div class="fc-admin-grid">
+      <button type="button" data-admin="members">
+        👥 회원 관리
+      </button>
+
+      <button type="button" data-admin="attendance">
+        ✅ 출석 관리
+      </button>
+
+      <button type="button" data-admin="matches">
+        ⚽ 경기 관리
+      </button>
+
+      <button type="button" data-admin="stats">
+        📊 통계
+      </button>
+
+      <button type="button" data-admin="payments">
+        💰 회비 관리
+      </button>
+
+      <button type="button" data-admin="notices">
+        📢 공지사항
+      </button>
+    </div>
+
+    <p id="fc-admin-result" role="status"
+       aria-live="polite">
+      관리할 메뉴를 선택하세요.
+    </p>
+  `;
+}
   // 관리자 권한 확인
   async function checkAdmin() {
 
@@ -100,6 +144,33 @@
     }
 
     showAdmin();
+    panel.addEventListener("click", event => {
+  const button = event.target.closest(
+    "button[data-admin]"
+  );
+
+  if (!button) return;
+
+  const menus = {
+    members: "회원 관리",
+    attendance: "출석 관리",
+    matches: "경기 관리",
+    stats: "통계",
+    payments: "회비 관리",
+    notices: "공지사항"
+  };
+
+  const selected = menus[button.dataset.admin];
+
+  const result = document.getElementById(
+    "fc-admin-result"
+  );
+
+  if (result && selected) {
+    result.textContent =
+      selected + " 메뉴를 선택했습니다.";
+  }
+});
   }
 
   // 이메일 로그인
